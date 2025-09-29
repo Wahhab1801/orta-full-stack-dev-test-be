@@ -1,88 +1,73 @@
-# 🚀 Shift Manager Backend API
+# How to Set Up and Run the Frontend Project Locally
 
-This is the backend system for the **Shift Manager** application, built with **Node.js**, **Express**, and **MongoDB**. It supports:
+## Prerequisites
+- [Node.js](https://nodejs.org/) (v16 or higher recommended)
+- [npm](https://www.npmjs.com/)
 
-- ✅ User registration and login with JWT authentication
-- 🔐 Protected routes for shift management
-- 🔁 Password reset via email with secure token flow
-- 📄 Auto-generated API docs using Swagger (OpenAPI 3.0)
+## Setup Instructions
 
----
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/elvisasante323/orta-full-stack-dev-test-fe.git
 
-## 📂 Folder Structure
-
-```
-orta-full-stack-dev-test-be/
-├── controllers/           # Route handlers (User, Shift, Forgot Password)
-├── middleware/            # JWT authentication middleware
-├── models/                # Mongoose schemas (User, Shift)
-├── routes/                # API route definitions
-├── scheduler/             # Optional job scheduler logic
-├── swagger/               # Swagger config for auto docs
-├── .env                   # Environment variables (not committed)
-├── .gitignore
-├── package.json
-├── server.js              # Entry point
-```
-
----
-
-## 🛠️ Getting Started
-
-### 1. Clone the repository
-
+2. **Navigate into the project directory**
 ```bash
-git clone https://github.com/Wahhab1801/orta-full-stack-dev-test-be.git
-cd orta-full-stack-dev-test-be
-```
+   cd orta-full-stack-dev-test-fe
+   ```
 
-### 2. Install dependencies
+3. **Install dependencies**
+    ```bash
+        npm run install
+    ```
 
+4. **Create a local environment file and add the following variable**
 ```bash
-npm install
+   touch .env.local
+   REACT_APP_BACKEND_URL_LOCAL=http://localhost:8000
+   REACT_APP_BACKEND_URL_PROD=https://orta-full-stack-dev-testbe.onrender.com
+   REACT_APP_ENVIRONMENT=development
 ```
 
-### 3. Create a `.env` file
-
-Create a `.env` file in the root with the following variables:
-
-```env
-MONGO_URI=<your-mongodb-connection-uri>
-PORT=8000
-JWT_SECRET=secret1234
-NODE_ENV=development
-```
-
----
-
-### 4. Run the server
-
+5. **Run the development server**
 ```bash
-npm run dev
+   npm start
+   ```
+
+
+## Architecture Overview – Shift Feature
+
+The **Shift feature** is designed to handle scheduling, assignment, and management of work shifts within the application.  
+It follows a modular structure of an Model View Controller (MVC) application.
+
+### High-Level Flow
+1. **UI Layer (Components)**
+   - Components render the shift schedule, creation forms, and assignment views.
+   - React hooks are used to manage state and trigger updates based on user interaction.
+
+2. **State Management**
+   - Local state (React hooks) manages form inputs and temporary UI states.
+
+3. **API Integration**
+   - API calls are made through a dedicated  library called **Axios**.
+   - Environment variables define the base URL for API requests.
+   - Backend endpoints handle CRUD operations for shifts:
+     - **Create** new shift
+     - **Read** shifts (list / details)
+     - **Update** existing shift
+     - **Delete** shift
+
+4. **Data Flow**
+   - User interacts with **Shift UI components** →  
+   - Triggers **Shift Service API calls** →  
+   - Backend responds with shift data →  
+   - Data stored in **state** and re-rendered in components.
+
+### Folder Structure (Simplified)
 ```
-
-> Server will run locally on: [http://localhost:8000](http://localhost:8000)
-
----
-
-## 📁 API Documentation
-
-Swagger UI is available at:
-
-👉 **[https://orta-full-stack-dev-test-be.onrender.com/api/docs](https://orta-full-stack-dev-test-be.onrender.com/api/docs)**
-
----
-
-## 🔐 Authenticated Endpoints
-
-Use the `/user/login` route to get a JWT. Then include it in your requests:
-
+src/
+├─ components/
+│ └─ shifts/
+│ ├─ Shift.jsx # Displays list of shifts
+│ ├─ CreateShift.jsx # Handles creating/updating shifts
+│ └─ ShiftDetails.jsx # Reusable UI card for a single shift
 ```
-Authorization: Bearer <token>
-```
-
----
-
-## 📄 License
-
-MIT
