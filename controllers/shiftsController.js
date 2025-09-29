@@ -112,4 +112,91 @@ const deleteShift = async (req, res) => {
   }
 }
 
-export { createShift, updateShift, deleteShift }
+// Batch create or update shifts
+const batchShift = async (req, res) => {
+
+    const results = [];
+    const errors = [];
+
+    // Loop through batch
+    for (const [index, payload] of req.body.entries() ) {
+
+        try {
+            const { id, title, role, typeOfShift, user, startTime, finishTime, location, date } = payload;
+
+            // Validate incoming request for batch shifts
+            if ( !id && (!title || !role || !typeOfShift || !startTime || !finishTime || !location || !date) ) {
+                errors.push({ index, message: "Unable to batch shift due to missing fields" });
+                continue;
+            }
+
+            // Creating new shift
+            if (!id && user) {
+
+                // If fields for shift creation are present
+                if (title && role && typeOfShift && startTime && finishTime && location && date && user) {
+
+                    // Create shift
+                    const shift = new shiftsModel({
+                        title,
+                        role,
+                        typeOfShift,
+                        user,
+                        startTime,
+                        finishTime,
+                        location,
+                        date,
+                    });
+
+                    const newShift = await shift.save();
+                    results.push({ index, shift: newShift });
+                }
+                
+                // Unable to identify user
+                if (user) {
+                    const employee = await userModel.findById(user);
+
+                    if (!employee) {
+                        errors.push({ index, message: "Unable to create shift due to unidentified user" });
+                        continue;
+                    }
+                }
+
+                // Unable to identify location
+                if (location) {
+                    const workplace = await locationModel.findById(location);
+
+                    if (!workplace) {
+                        errors.push({ index, message: "Unable to create shift due to unidentified location" });
+                        continue;
+                    }
+                }
+            }
+
+            // Update an existing shift
+            if (id && ((title && role && typeOfShift && startTime && finishTime && location && date && user))) {
+
+                // Track shift
+                const shift = await shiftsModel.findById(id);
+
+                if (!findShift) {
+                    errors.push({ index, message: "Unable to create shift due to unidentified shift"});
+                    continue;
+                }
+
+                // Update shift
+                Object.assign(shift, payload);
+                await shift.save();
+            }
+            
+        } catch (err) {
+            console.error("Batch error: ", err);
+            errors.push({ index, message: err.message });    
+    }
+
+    } 
+
+    return res.status(207).json({ message: "Batch processed", successCount: results.length, errorCount: errors.length});
+}
+
+export { createShift, updateShift, deleteShift, batchShift }
