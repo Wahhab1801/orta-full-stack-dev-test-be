@@ -50,6 +50,23 @@ const createShift = async (req, res) => {
     }
 }
 
+
+// Obtain details of a shift
+const getShift = async (req, res) => {
+
+    // Get id for update query
+    const { id } = req.params;
+
+    // Check if shift exists
+    const findShift = await shiftsModel.findById(id);
+    if (!findShift) {
+        return res.status(404).json({ message: "Shift not found" });
+    }
+
+    // Return shift
+    return res.status(200).json(findShift);
+}
+
 // Updating an existing shift
 const updateShift = async (req, res) => {
     
@@ -199,4 +216,4 @@ const batchShift = async (req, res) => {
     return res.status(207).json({ message: "Batch processed", successCount: results.length, errorCount: errors.length});
 }
 
-export { createShift, updateShift, deleteShift, batchShift }
+export { createShift, getShift, updateShift, deleteShift, batchShift }
