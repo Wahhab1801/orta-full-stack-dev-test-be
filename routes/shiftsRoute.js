@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import Shift from "../models/shiftsModel.js";
 import requireAuth from "../middleware/requireAuth.js";
-import { createShift, updateShift } from "../controllers/shiftsController.js";
+import { createShift, deleteShift, updateShift } from "../controllers/shiftsController.js";
 
 const router = express.Router();
 
@@ -237,5 +237,30 @@ router.post("/", requireAuth, createShift);
  *         description: Shift or location not found
  */
 router.put("/:id", requireAuth, updateShift);
+
+/**
+ * @swagger
+ * /api/shifts/{id}:
+ *   delete:
+ *     summary: Delete a shift by ID
+ *     tags: [Shifts]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: The shift ID
+ *     responses:
+ *       200:
+ *         description: Shift deleted successfully
+ *       401:
+ *         description: Not authorised
+ *       404:
+ *         description: Shift not found
+ */
+router.delete("/:id", requireAuth, deleteShift);
 
 export default router;
