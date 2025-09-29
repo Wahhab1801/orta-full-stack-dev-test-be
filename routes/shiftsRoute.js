@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import Shift from "../models/shiftsModel.js";
 import requireAuth from "../middleware/requireAuth.js";
-import { createShift, deleteShift, updateShift } from "../controllers/shiftsController.js";
+import { batchShift, createShift, deleteShift, updateShift } from "../controllers/shiftsController.js";
 
 const router = express.Router();
 
@@ -262,5 +262,41 @@ router.put("/:id", requireAuth, updateShift);
  *         description: Shift not found
  */
 router.delete("/:id", requireAuth, deleteShift);
+
+/**
+ * @swagger
+ * /api/shifts/batch:
+ *   post:
+ *     summary: Bulk create or update shifts
+ *     tags: [Shifts]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: array
+ *             items:
+ *               type: object
+ *               properties:
+ *                 id: { type: string, description: "Shift ID for update (omit for new)" }
+ *                 title: { type: string }
+ *                 role: { type: string }
+ *                 typeOfShift: { type: array, items: { type: string } }
+ *                 user: { type: string, description: "User ObjectId" }
+ *                 startTime: { type: string }
+ *                 finishTime: { type: string }
+ *                 location: { type: string, description: "Location ObjectId" }
+ *                 date: { type: string, format: date }
+ *     responses:
+ *       207:
+ *         description: Batch processed (partial success allowed)
+ *       400:
+ *         description: Invalid payload
+ *       403:
+ *         description: Not authorised
+ */
+router.post("/batch", requireAuth, batchShift);
 
 export default router;
