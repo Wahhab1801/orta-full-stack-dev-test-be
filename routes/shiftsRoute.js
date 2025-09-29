@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import Shift from "../models/shiftsModel.js";
 import requireAuth from "../middleware/requireAuth.js";
-import { batchShift, createShift, deleteShift, updateShift } from "../controllers/shiftsController.js";
+import { batchShift, createShift, deleteShift, getShift, updateShift } from "../controllers/shiftsController.js";
 
 const router = express.Router();
 
@@ -156,6 +156,55 @@ router.get("/", requireAuth, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
+/**
+ * @swagger
+ * /api/shifts/{id}:
+ *   get:
+ *     summary: Get a shift by ID
+ *     tags: [Shifts]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The shift ID
+ *     responses:
+ *       200:
+ *         description: Shift fetched successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 _id:
+ *                   type: string
+ *                 title:
+ *                   type: string
+ *                 role:
+ *                   type: string
+ *                 typeOfShift:
+ *                   type: array
+ *                   items:
+ *                     type: string
+ *                 user:
+ *                   type: string
+ *                   description: User ObjectId
+ *                 startTime:
+ *                   type: string
+ *                 finishTime:
+ *                   type: string
+ *                 location:
+ *                   type: string
+ *                   description: Location ObjectId
+ *                 date:
+ *                   type: string
+ *                   format: date
+ *       404:
+ *         description: Shift not found
+ */
+router.get("/:id", requireAuth, getShift);
 
 /**
  * @swagger
