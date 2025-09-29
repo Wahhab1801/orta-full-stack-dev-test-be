@@ -2,16 +2,17 @@ import userModel from "../models/userModel.js";
 import shiftsModel from "../models/shiftsModel.js";
 import locationModel from "../models/locationModel.js";
 
+// Creatng shift for a user
 const createShift = async (req, res) => {
 
     try {
-        
+
         const { title, role, typeOfShift, user, startTime, finishTime, location, date } = req.body;
 
         // Validate incoming request for required fields
-        if (!title || !role || !user || !startTime || !finishTime || !location || !date) {
+        if (!title || !role || !typeOfShift || !user || !startTime || !finishTime || !location || !date) {
             return res.status(400).json({ message: "Missing required fields" });
-    }
+        }
 
         // Check if user exists
         const findUser = await userModel.findById(user);
@@ -49,4 +50,45 @@ const createShift = async (req, res) => {
     }
 }
 
-export { createShift };
+// Updating an existing shift
+const updateShift = async (req, res) => {
+    
+    try {
+
+        // Get id for update query
+        const { id } = req.params;
+
+        // This allows multiple updates to be done at once
+        const { title, role, typeOfShift, startTime, finishTime, location, date } = req.body;
+
+        // Validate incoming request for required fields
+        if (!title || !role || !typeOfShift || !startTime || !finishTime || !location || !date) {
+            return res.status(400).json({ message: "Missing required fields" });
+        }
+
+        // Check if shift exists
+        const findShift = await shiftsModel.findById(id);
+        if (!findShift) {
+            return res.status(404).json({ message: "Shift not found" });
+        }
+
+        // Update shift
+        Object.assign(findShift, {
+            title,
+            role, 
+            typeOfShift, 
+            startTime, 
+            finishTime, 
+            location, 
+            date
+        });
+
+        const updatedShift = await findShift.save();
+        return res.status(200).json(updatedShift);
+    } catch (err) {
+         console.error("Error updating shift:", err);
+        res.status(500).json({ message: "Server error" });
+    }
+}
+
+export { createShift, updateShift }
