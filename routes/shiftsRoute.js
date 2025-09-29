@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import Shift from "../models/shiftsModel.js";
 import requireAuth from "../middleware/requireAuth.js";
-import { createShift } from "../controllers/shiftsController.js";
+import { createShift, updateShift } from "../controllers/shiftsController.js";
 
 const router = express.Router();
 
@@ -196,5 +196,46 @@ router.get("/", requireAuth, async (req, res) => {
  */
 
 router.post("/", requireAuth, createShift);
+
+/**
+ * @swagger
+ * /api/shifts/{id}:
+ *   put:
+ *     summary: Update an existing shift
+ *     tags: [Shifts]
+ *     security:
+ *       - bearerAuth: []  
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: The shift ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               title: { type: string }
+ *               role: { type: string }
+ *               typeOfShift: { type: array, items: { type: string } }
+ *               startTime: { type: string }
+ *               finishTime: { type: string }
+ *               location: { type: string, description: "Location ObjectId" }
+ *               date: { type: string, format: date }
+ *     responses:
+ *       200:
+ *         description: Shift updated successfully
+ *       400:
+ *         description: Invalid data
+ *       401:
+ *         description: Not authorised
+ *       404:
+ *         description: Shift or location not found
+ */
+router.put("/:id", requireAuth, updateShift);
 
 export default router;
