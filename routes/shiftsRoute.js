@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import Shift from "../models/shiftsModel.js";
 import requireAuth from "../middleware/requireAuth.js";
+import { batchShift, createShift, deleteShift, getShift, updateLocation, updateShift } from "../controllers/shiftsController.js";
 
 const router = express.Router();
 
@@ -155,5 +156,237 @@ router.get("/", requireAuth, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
+/**
+ * @swagger
+ * /api/shifts/{id}:
+ *   get:
+ *     summary: Get a shift by ID
+ *     tags: [Shifts]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The shift ID
+ *     responses:
+ *       200:
+ *         description: Shift fetched successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 _id:
+ *                   type: string
+ *                 title:
+ *                   type: string
+ *                 role:
+ *                   type: string
+ *                 typeOfShift:
+ *                   type: array
+ *                   items:
+ *                     type: string
+ *                 user:
+ *                   type: string
+ *                   description: User ObjectId
+ *                 startTime:
+ *                   type: string
+ *                 finishTime:
+ *                   type: string
+ *                 location:
+ *                   type: string
+ *                   description: Location ObjectId
+ *                 date:
+ *                   type: string
+ *                   format: date
+ *       404:
+ *         description: Shift not found
+ */
+router.get("/:id", requireAuth, getShift);
+
+/**
+ * @swagger
+ * tags:
+ *   name: Shifts
+ *   description: Create user shifts
+ */
+
+/**
+ * @swagger
+ * /api/shifts:
+ *   post:
+ *     summary: Create a new shift
+ *     tags: [Shifts]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [title, role, user, startTime, finishTime, location, date]
+ *             properties:
+ *               title: { type: string }
+ *               role: { type: string }
+ *               typeOfShift: { type: array, items: { type: string } }
+ *               user: { type: string, description: "User ObjectId" }
+ *               startTime: { type: string }
+ *               finishTime: { type: string }
+ *               location: { type: string, description: "Location ObjectId" }
+ *               date: { type: string, format: date }
+ *     responses:
+ *       201:
+ *         description: Shift created successfully
+ *       400:
+ *         description: Validation error
+ *       404:
+ *         description: User or location not found
+ */
+
+router.post("/", requireAuth, createShift);
+
+/**
+ * @swagger
+ * /api/shifts/{id}:
+ *   put:
+ *     summary: Update an existing shift
+ *     tags: [Shifts]
+ *     security:
+ *       - bearerAuth: []  
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: The shift ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               title: { type: string }
+ *               role: { type: string }
+ *               typeOfShift: { type: array, items: { type: string } }
+ *               startTime: { type: string }
+ *               finishTime: { type: string }
+ *               location: { type: string, description: "Location ObjectId" }
+ *               date: { type: string, format: date }
+ *     responses:
+ *       200:
+ *         description: Shift updated successfully
+ *       400:
+ *         description: Invalid data
+ *       401:
+ *         description: Not authorised
+ *       404:
+ *         description: Shift or location not found
+ */
+router.put("/:id", requireAuth, updateShift);
+
+/**
+ * @swagger
+ * /api/shifts/{id}:
+ *   delete:
+ *     summary: Delete a shift by ID
+ *     tags: [Shifts]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: string
+ *         required: true
+ *         description: The shift ID
+ *     responses:
+ *       200:
+ *         description: Shift deleted successfully
+ *       401:
+ *         description: Not authorised
+ *       404:
+ *         description: Shift not found
+ */
+router.delete("/:id", requireAuth, deleteShift);
+
+/**
+ * @swagger
+ * /api/shifts/batch:
+ *   post:
+ *     summary: Bulk create or update shifts
+ *     tags: [Shifts]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: array
+ *             items:
+ *               type: object
+ *               properties:
+ *                 id: { type: string, description: "Shift ID for update (omit for new)" }
+ *                 title: { type: string }
+ *                 role: { type: string }
+ *                 typeOfShift: { type: array, items: { type: string } }
+ *                 user: { type: string, description: "User ObjectId" }
+ *                 startTime: { type: string }
+ *                 finishTime: { type: string }
+ *                 location: { type: string, description: "Location ObjectId" }
+ *                 date: { type: string, format: date }
+ *     responses:
+ *       207:
+ *         description: Batch processed (partial success allowed)
+ *       400:
+ *         description: Invalid payload
+ *       403:
+ *         description: Not authorised
+ */
+router.post("/batch", requireAuth, batchShift);
+
+/**
+ * @swagger
+ * /api/shifts/locations/{id}:
+ *   put:
+ *     summary: Update a location by ID
+ *     tags: [Locations]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Location ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name: { type: string }
+ *               postCode: { type: string }
+ *               distance: { type: number }
+ *               constituency: { type: string }
+ *               adminDistrict: { type: string }
+ *               cordinates:
+ *                 type: object
+ *                 properties:
+ *                   longitude: { type: number }
+ *                   latitude: { type: number }
+ *                   useRotaCloud: { type: boolean }
+ *     responses:
+ *       200:
+ *         description: Location updated successfully
+ *       400:
+ *         description: Missing required fields
+ *       404:
+ *         description: Location not found
+ */
+router.put("/locations/:id", requireAuth, updateLocation);
 
 export default router;
