@@ -63,8 +63,11 @@ const getShift = async (req, res) => {
         return res.status(404).json({ message: "Shift not found" });
     }
 
+    // Add location details
+    const shiftRes = await shiftsModel.findById(findShift._id).populate("location");
+
     // Return shift
-    return res.status(200).json(findShift);
+    return res.status(200).json(shiftRes);
 }
 
 // Updating an existing shift
