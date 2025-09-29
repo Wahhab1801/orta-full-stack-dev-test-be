@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import Shift from "../models/shiftsModel.js";
 import requireAuth from "../middleware/requireAuth.js";
-import { batchShift, createShift, deleteShift, getShift, updateShift } from "../controllers/shiftsController.js";
+import { batchShift, createShift, deleteShift, getShift, updateLocation, updateShift } from "../controllers/shiftsController.js";
 
 const router = express.Router();
 
@@ -347,5 +347,46 @@ router.delete("/:id", requireAuth, deleteShift);
  *         description: Not authorised
  */
 router.post("/batch", requireAuth, batchShift);
+
+/**
+ * @swagger
+ * /api/shifts/locations/{id}:
+ *   put:
+ *     summary: Update a location by ID
+ *     tags: [Locations]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Location ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name: { type: string }
+ *               postCode: { type: string }
+ *               distance: { type: number }
+ *               constituency: { type: string }
+ *               adminDistrict: { type: string }
+ *               cordinates:
+ *                 type: object
+ *                 properties:
+ *                   longitude: { type: number }
+ *                   latitude: { type: number }
+ *                   useRotaCloud: { type: boolean }
+ *     responses:
+ *       200:
+ *         description: Location updated successfully
+ *       400:
+ *         description: Missing required fields
+ *       404:
+ *         description: Location not found
+ */
+router.put("/locations/:id", requireAuth, updateLocation);
 
 export default router;
