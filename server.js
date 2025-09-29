@@ -1,13 +1,14 @@
-import express from "express";
-import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
+import express from "express";
+import mongoose from "mongoose";
 import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./swagger/swaggerConfig.js";
 
-import userRouter from "./routes/userRoute.js";
 import forgotPasswordRouter from "./routes/forgotPassword.js";
+import locationsRouter from "./routes/locationsRoute.js";
 import shiftsRouter from "./routes/shiftsRoute.js";
+import userRouter from "./routes/userRoute.js";
 
 //app config
 dotenv.config();
@@ -38,8 +39,14 @@ mongoose.connect(
 app.use("/api/user", userRouter);
 app.use("/api/forgotPassword", forgotPasswordRouter);
 app.use("/api/shifts", shiftsRouter);
+app.use("/api/locations", locationsRouter);
 // Swagger Docs
 app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 //listen
-app.listen(port, () => console.log(`Listening on localhost:${port}`));
+if (process.env.NODE_ENV !== "test") {
+  app.listen(port, () => console.log(`Listening on localhost:${port}`));
+}
+
+// Export app for testing
+export default app;
