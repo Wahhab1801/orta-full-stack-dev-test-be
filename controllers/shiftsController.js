@@ -79,10 +79,10 @@ const updateShift = async (req, res) => {
         const { id } = req.params;
 
         // This allows multiple updates to be done at once
-        const { title, role, typeOfShift, startTime, finishTime, location, date } = req.body;
+        const { title, role, typeOfShift, startTime, finishTime, locationID, locationName,locationPostCode, date } = req.body;
 
         // Validate incoming request for required fields
-        if (!title || !role || !typeOfShift || !startTime || !finishTime || !location || !date) {
+        if (!title || !role || !typeOfShift || !startTime || !finishTime || !locationID || !locationName|| !locationPostCode || !date) {
             return res.status(400).json({ message: "Missing required fields" });
         }
 
@@ -92,14 +92,25 @@ const updateShift = async (req, res) => {
             return res.status(404).json({ message: "Shift not found" });
         }
 
+        // Find location
+        const shiftLocation = await locationModel.findById(locationID);
+        if (!shiftLocation) {
+            return res.status(404).json({ message: "Location not found" });
+        }
+
+        let locName = locationName;
+        let locPostCode = locationPostCode;
+
+        // Update Location
+        Object.assign(shiftLocation, { locName, locPostCode});
+
         // Update shift
         Object.assign(findShift, {
             title,
             role, 
             typeOfShift, 
             startTime, 
-            finishTime, 
-            location, 
+            finishTime,  
             date
         });
 
