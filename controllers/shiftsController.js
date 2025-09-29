@@ -91,4 +91,25 @@ const updateShift = async (req, res) => {
     }
 }
 
-export { createShift, updateShift }
+// Deleting an existing shift
+const deleteShift = async (req, res) => {
+    try {
+        // Get id for delete query
+        const { id } = req.params;
+
+         // Check if shift exists
+        const findShift = await shiftsModel.findById(id);
+        if (!findShift) {
+            return res.status(404).json({ message: "Shift not found" });
+        }
+
+        // Delete shift
+        await findShift.deleteOne();
+        return res.status(200).json({ message: "Shift deleted successfully" });
+    } catch (err) {
+        console.error("Error deleting shift:", err);
+        res.status(500).json({ message: "Server error" });
+  }
+}
+
+export { createShift, updateShift, deleteShift }
