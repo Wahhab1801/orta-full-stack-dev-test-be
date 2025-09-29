@@ -79,10 +79,10 @@ const updateShift = async (req, res) => {
         const { id } = req.params;
 
         // This allows multiple updates to be done at once
-        const { title, role, typeOfShift, startTime, finishTime, locationID, locationName,locationPostCode, date } = req.body;
+        const { title, role, typeOfShift, startTime, finishTime, location, date } = req.body;
 
         // Validate incoming request for required fields
-        if (!title || !role || !typeOfShift || !startTime || !finishTime || !locationID || !locationName|| !locationPostCode || !date) {
+        if (!title || !role || !typeOfShift || !startTime || !finishTime || !location || !date) {
             return res.status(400).json({ message: "Missing required fields" });
         }
 
@@ -92,25 +92,14 @@ const updateShift = async (req, res) => {
             return res.status(404).json({ message: "Shift not found" });
         }
 
-        // Find location
-        const shiftLocation = await locationModel.findById(locationID);
-        if (!shiftLocation) {
-            return res.status(404).json({ message: "Location not found" });
-        }
-
-        let locName = locationName;
-        let locPostCode = locationPostCode;
-
-        // Update Location
-        Object.assign(shiftLocation, { locName, locPostCode});
-
         // Update shift
         Object.assign(findShift, {
             title,
             role, 
             typeOfShift, 
             startTime, 
-            finishTime,  
+            finishTime, 
+            location, 
             date
         });
 
@@ -230,4 +219,48 @@ const batchShift = async (req, res) => {
     return res.status(207).json({ message: "Batch processed", successCount: results.length, errorCount: errors.length});
 }
 
-export { createShift, getShift, updateShift, deleteShift, batchShift }
+const updateLocation = async (req, res) => {
+    try {
+    const { id } = req.params;
+
+    // Check if location exists
+    const findLocation = await locationModel.findById(id);
+    if (!findLocation) {
+      return res.status(404).json({ message: "Location not found" });
+    }
+
+    console.log(findLocation);
+
+    const { name, postCode } = req.body;
+
+    // Validate required fields
+    if (!name || !postCode) {
+      return res
+        .status(400)
+        .json({ message: "Missing required fields: name, postcode" });
+    }
+
+    let constituency = findLocation.constituency;
+    let adminDistrict = findLocation.adminDistrict;
+    let cordinates = findLocation.cordinates;
+    let distance = 0;
+
+    // Update location
+    Object.assign(findLocation, {
+      name,
+      postCode,
+      distance,
+      constituency,
+      adminDistrict,
+      cordinates,
+    });
+
+    const updatedLocation = await findLocation.save();
+
+    return res.status(200).json(updatedLocation);
+  } catch (err) {
+    console.error("Error updating location:", err);
+    return res.status(500).json({ message: "Server error" });
+  }
+}
+export { createShift, getShift, updateShift, deleteShift, batchShift, updateLocation }
