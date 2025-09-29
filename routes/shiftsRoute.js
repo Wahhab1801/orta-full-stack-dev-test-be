@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import Shift from "../models/shiftsModel.js";
 import requireAuth from "../middleware/requireAuth.js";
+import { createShift } from "../controllers/shiftsController.js";
 
 const router = express.Router();
 
@@ -155,5 +156,45 @@ router.get("/", requireAuth, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
+/**
+ * @swagger
+ * tags:
+ *   name: Shifts
+ *   description: Create user shifts
+ */
+
+/**
+ * @swagger
+ * /api/shifts:
+ *   post:
+ *     summary: Create a new shift
+ *     tags: [Shifts]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [title, role, user, startTime, finishTime, location, date]
+ *             properties:
+ *               title: { type: string }
+ *               role: { type: string }
+ *               typeOfShift: { type: array, items: { type: string } }
+ *               user: { type: string, description: "User ObjectId" }
+ *               startTime: { type: string }
+ *               finishTime: { type: string }
+ *               location: { type: string, description: "Location ObjectId" }
+ *               date: { type: string, format: date }
+ *     responses:
+ *       201:
+ *         description: Shift created successfully
+ *       400:
+ *         description: Validation error
+ *       404:
+ *         description: User or location not found
+ */
+
+router.post("/", requireAuth, createShift);
 
 export default router;
