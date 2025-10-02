@@ -1,7 +1,7 @@
 // models/shiftsModel.js
 import mongoose from "mongoose";
-import "./userModel.js";
 import "./locationModel.js";
+import "./userModel.js";
 
 const ShiftSchema = new mongoose.Schema(
   {
