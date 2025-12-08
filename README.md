@@ -1,15 +1,15 @@
-# 🚀 Shift Manager Backend API
+# Shift Manager Backend API
 
 This is the backend system for the **Shift Manager** application, built with **Node.js**, **Express**, and **MongoDB**. It supports:
 
-- ✅ User registration and login with JWT authentication
-- 🔐 Protected routes for shift management
-- 🔁 Password reset via email with secure token flow
-- 📄 Auto-generated API docs using Swagger (OpenAPI 3.0)
+- User registration and login with JWT authentication
+- Protected routes for shift management
+- Password reset via email with secure token flow
+- Auto-generated API docs using Swagger (OpenAPI 3.0)
 
 ---
 
-## 📂 Folder Structure
+## Folder Structure
 
 ```
 orta-full-stack-dev-test-be/
@@ -66,7 +66,7 @@ orta-full-stack-dev-test-be/
 
 ---
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -150,32 +150,32 @@ FRONTEND_URL=your-frontend-url-here
 npm run dev
 ```
 
-✅ **Success!** Your server should now be running at: [http://localhost:8000](http://localhost:8000)
+**Success!** Your server should now be running at: [http://localhost:8000](http://localhost:8000)
 
 ---
 
-## 📁 API Documentation
+## API Documentation
 
 Swagger UI is available at:
 
-👉 **[http://localhost:8000/api/docs](https://orta-full-stack-dev-test-be.onrender.com/api/docs)**
+**[http://localhost:8000/api/docs](https://orta-full-stack-dev-test-be.onrender.com/api/docs)**
 
 ---
 
-## 🚀 API Endpoints
+## API Endpoints
 
 ### Base URL
 
 - **Local**: `http://localhost:8000/api`
 
-### 🔐 Authentication Endpoints
+### Authentication Endpoints
 
 | Method | Endpoint                 | Description                | Auth Required |
 | ------ | ------------------------ | -------------------------- | ------------- |
-| `POST` | `/user/register`         | Register a new user        | ❌            |
-| `POST` | `/user/login`            | Login user & get JWT token | ❌            |
-| `GET`  | `/user/getuser`          | Get current user profile   | ✅            |
-| `POST` | `/user/promote-to-admin` | Promote user to admin role | ✅ Admin      |
+| `POST` | `/user/register`         | Register a new user        | No            |
+| `POST` | `/user/login`            | Login user & get JWT token | No            |
+| `GET`  | `/user/getuser`          | Get current user profile   | No            |
+| `POST` | `/user/promote-to-admin` | Promote user to admin role | Admin         |
 
 #### Sample Request - Register User
 
@@ -198,12 +198,12 @@ POST /api/user/login
 }
 ```
 
-### 🔑 Password Management
+### Password Management
 
 | Method | Endpoint               | Description               | Auth Required |
 | ------ | ---------------------- | ------------------------- | ------------- |
-| `POST` | `/user/forgotPassword` | Send password reset email | ❌            |
-| `POST` | `/user/resetPassword`  | Reset password with token | ❌            |
+| `POST` | `/user/forgotPassword` | Send password reset email | No            |
+| `POST` | `/user/resetPassword`  | Reset password with token | No            |
 
 #### Sample Request - Forgot Password
 
@@ -225,20 +225,20 @@ POST /api/user/resetPassword
 }
 ```
 
-### 📋 Shift Management Endpoints
+### Shift Management Endpoints
 
 | Method   | Endpoint                | Description                      | Auth Required |
 | -------- | ----------------------- | -------------------------------- | ------------- |
-| `GET`    | `/shifts`               | Get all shifts (with pagination) | ✅ Admin      |
-| `GET`    | `/shifts/my-shifts`     | Get current user's shifts        | ✅            |
-| `GET`    | `/shifts/:id`           | Get specific shift details       | ✅            |
-| `POST`   | `/shifts`               | Create a new shift               | ✅ Admin      |
-| `POST`   | `/shifts/batch`         | Batch create/update shifts       | ✅ Admin      |
-| `PUT`    | `/shifts/:id`           | Update existing shift            | ✅ Admin      |
-| `DELETE` | `/shifts/:id`           | Delete shift                     | ✅ Admin      |
-| `PATCH`  | `/shifts/:id/cancel`    | Cancel shift                     | ✅ Admin      |
-| `PATCH`  | `/shifts/:id/clock-in`  | Clock in to shift                | ✅            |
-| `PATCH`  | `/shifts/:id/clock-out` | Clock out of shift               | ✅            |
+| `GET`    | `/shifts`               | Get all shifts (with pagination) | Admin         |
+| `GET`    | `/shifts/my-shifts`     | Get current user's shifts        | User          |
+| `GET`    | `/shifts/:id`           | Get specific shift details       | User          |
+| `POST`   | `/shifts`               | Create a new shift               | Admin         |
+| `POST`   | `/shifts/batch`         | Batch create/update shifts       | Admin         |
+| `PUT`    | `/shifts/:id`           | Update existing shift            | Admin         |
+| `DELETE` | `/shifts/:id`           | Delete shift                     | Admin         |
+| `PATCH`  | `/shifts/:id/cancel`    | Cancel shift                     | Admin         |
+| `PATCH`  | `/shifts/:id/clock-in`  | Clock in to shift                | User          |
+| `PATCH`  | `/shifts/:id/clock-out` | Clock out of shift               | User          |
 
 #### Query Parameters (for GET /shifts and /shifts/my-shifts)
 
@@ -273,25 +273,25 @@ POST /api/shifts
 }
 ```
 
-### 👥 Worker Management Endpoints
+### Worker Management Endpoints
 
 | Method | Endpoint       | Description     | Auth Required |
 | ------ | -------------- | --------------- | ------------- |
-| `GET`  | `/workers/all` | Get all workers | ✅ Admin      |
+| `GET`  | `/workers/all` | Get all workers | Admin         |
 
-### 📍 Location Management Endpoints
+### Location Management Endpoints
 
 | Method | Endpoint         | Description       | Auth Required |
 | ------ | ---------------- | ----------------- | ------------- |
-| `GET`  | `/locations/all` | Get all locations | ✅ Admin      |
+| `GET`  | `/locations/all` | Get all locations | Admin         |
 
-### 🔒 Authorization Levels
+### Authorization Levels
 
-- **❌ Public** - No authentication required
-- **✅ User** - Requires valid JWT token
-- **✅ Admin** - Requires JWT token + admin role
+- **Public** - No authentication required
+- **User** - Requires valid JWT token
+- **Admin** - Requires JWT token + admin role
 
-### 📊 Response Format
+### Response Format
 
 All API responses follow this consistent format:
 
@@ -317,7 +317,7 @@ All API responses follow this consistent format:
 }
 ```
 
-### 🔑 Authentication Headers
+### Authentication Headers
 
 For protected endpoints, include the JWT token in the Authorization header:
 
@@ -327,7 +327,7 @@ Authorization: Bearer <your-jwt-token>
 
 ---
 
-## 🧪 Testing & Development Scripts
+## Testing & Development Scripts
 
 ### Available NPM Scripts
 
@@ -381,12 +381,9 @@ The project uses **c8** for code coverage with the following thresholds:
 
 **Coverage includes:**
 
-- ✅ `src/**/*.js` - All source files
-- ❌ `test/**` - Test files (excluded)
-- ❌ `src/swagger/**` - Swagger config (excluded)
-- ❌ `src/migrations/**` - Database migrations (excluded)
+`src/**/*.js` - All source files
 
-### 🧪 Test Files Structure
+### Test Files Structure
 
 ```
 test/
@@ -394,7 +391,7 @@ test/
 └── shift.test.js         # Shift management tests
 ```
 
-### 🛠️ Testing Stack
+### Testing Stack
 
 - **Test Framework**: [Mocha](https://mochajs.org/) - Feature-rich testing framework
 - **Assertions**: [Chai](https://www.chaijs.com/) - BDD/TDD assertion library
@@ -403,7 +400,7 @@ test/
 - **Mocking**: [Sinon](https://sinonjs.org/) - Standalone test spies, stubs and mocks
 - **Coverage**: [c8](https://github.com/bcoe/c8) - Native V8 code coverage
 
-### 🚀 Development Workflow
+### Development Workflow
 
 #### 1. Start Development Server
 
@@ -433,7 +430,7 @@ npm run coverage
 open coverage/index.html  # View detailed coverage
 ```
 
-### 🔍 Testing Different Endpoints
+### Testing Different Endpoints
 
 #### Using Swagger UI (Recommended)
 
@@ -466,7 +463,7 @@ curl -X GET http://localhost:8000/api/shifts/my-shifts \
   -H "Authorization: Bearer YOUR_JWT_TOKEN"
 ```
 
-### 🐛 Debugging Tips
+### Debugging Tips
 
 1. **Enable debug logs** - Set `NODE_ENV=development` in your `.env`
 2. **Check database connection** - Verify `MONGO_URI` is correct
