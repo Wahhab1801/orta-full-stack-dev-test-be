@@ -339,7 +339,7 @@ Authorization: Bearer <your-jwt-token>
 | `npm run coverage` | `c8 mocha test/...`       | Run tests with coverage report            |
 | `npm run format`   | `prettier --write ...`    | Format code with Prettier                 |
 
-### 🔬 Running Tests
+### Running Tests
 
 #### Run All Tests
 
@@ -366,7 +366,7 @@ This will generate coverage reports in multiple formats:
 npm run coverage:open
 ```
 
-### 📊 Test Coverage Configuration
+### Test Coverage Configuration
 
 The project uses **c8** for code coverage with the following thresholds:
 
